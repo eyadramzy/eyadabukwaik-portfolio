@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- ER monogram app icon -->
+  <defs><clipPath id="er-cap"><rect x="-20" y="10" width="200" height="80"/></clipPath></defs>
+  <rect width="160" height="160" rx="35" fill="#0A0A0A"/>
+  <rect x="0.5" y="0.5" width="159" height="159" rx="34.5" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <g transform="translate(22.5 30)">
+  <g clip-path="url(#er-cap)" stroke-width="16" stroke-linejoin="miter">
+    <path stroke="#FFFFFF" d="M44 18H8V82H44M8 50H38"/>
+    <path stroke="#FFFFFF" d="M64 10V90M56 18H84A16 16 0 0 1 84 50H64"/>
+    <path stroke="#D4AF37" d="M84 50L112 100"/>
+  </g>
+  </g>
+</svg>

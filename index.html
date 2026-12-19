@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" dir="ltr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,10 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Eyad AbuKwaik" />
-  <link rel="apple-touch-icon" href="icons/Icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="manifest" href="manifest.json" />
 
   <title>Eyad AbuKwaik</title>
@@ -25,13 +26,26 @@
 
   <!-- Google Fonts: Montserrat (300, 500, 600, 700, 800) -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&family=Cairo:wght@300;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <a href="#hero" class="brand-logo" aria-label="Eyad Ramzy AbuKwaik — Home">
+    <svg viewBox="0 10 116 80" fill="none" aria-hidden="true" focusable="false">
+      <defs><clipPath id="brand-cap"><rect x="-20" y="10" width="200" height="80" /></clipPath></defs>
+      <g clip-path="url(#brand-cap)" stroke-width="16" stroke-linejoin="miter">
+        <path stroke="currentColor" d="M44 18H8V82H44M8 50H38" />
+        <path stroke="currentColor" d="M64 10V90M56 18H84A16 16 0 0 1 84 50H64" />
+        <path class="brand-logo-accent" d="M84 50L112 100" />
+      </g>
+    </svg>
+  </a>
+  <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">العربية</button>
+
   <!-- Custom Hardware-Accelerated Mouse Cursor -->
   <div id="cursor-outer" class="cursor-outer" aria-hidden="true"></div>
   <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
@@ -44,18 +58,18 @@
       <div class="ambient-glow ambient-glow-bottom-left" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <p class="hero-greeting animate-fade-up" style="--delay: 0ms">HELLO, I AM</p>
-        <h1 class="hero-title animate-fade-up" style="--delay: 200ms">
+        <p class="hero-greeting animate-fade-up" style="--delay: 0ms" data-i18n="greeting">HELLO, I AM</p>
+        <h1 class="hero-title animate-fade-up" style="--delay: 200ms" data-i18n-html="title">
           Developer <br />
           Eyad AbuKwaik
         </h1>
-        <p class="hero-subtitle animate-fade-in" style="--delay: 400ms">
+        <p class="hero-subtitle animate-fade-in" style="--delay: 400ms" data-i18n-html="subtitle">
           Flutter &amp; Android developer crafting intuitive and high-quality apps.
         </p>
 
         <div class="hero-cta-group animate-fade-up" style="--delay: 600ms">
           <button type="button" id="explore-work-btn" class="cta-btn cta-btn-gold">
-            <span>Explore Work</span>
+            <span data-i18n="explore">Explore Work</span>
           </button>
 
           <a
@@ -67,19 +81,24 @@
             <svg class="cta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 15.575q-.2 0-.375-.062T11.3 15.3l-3.6-3.6q-.3-.3-.288-.7t.288-.7q.3-.3.713-.312t.712.287L11 12.15V5q0-.425.288-.712T12 4t.713.288T13 5v7.15l1.875-1.875q.3-.3.713-.288t.712.313q.275.3.288.7t-.288.7l-3.6 3.6q-.15.15-.325.213t-.375.062M6 20q-.825 0-1.412-.587T4 18v-2q0-.425.288-.712T5 15t.713.288T6 16v2h12v-2q0-.425.288-.712T19 15t.713.288T20 16v2q0 .825-.587 1.413T18 20z" />
             </svg>
-            <span>Download CV</span>
+            <span data-i18n="cv">Download CV</span>
           </a>
         </div>
       </div>
+      <button type="button" id="scroll-hint" class="scroll-hint" data-i18n-aria="scroll_hint" aria-label="Scroll down">
+        <span class="scroll-hint-text" data-i18n="scroll_hint">Scroll to explore</span>
+        <span class="scroll-hint-mouse" aria-hidden="true"><span class="scroll-hint-wheel"></span></span>
+        <svg class="scroll-hint-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
     </section>
 
     <!-- CONTENT CONTAINER -->
     <div class="content-container">
       <!-- EXPERIENCE SECTION -->
       <section id="experience" class="portfolio-section" data-section-index="1">
-        <h2 class="section-heading">Experience</h2>
+        <h2 class="section-heading" data-i18n="experience">Experience</h2>
         <div id="experience-container" class="experience-list">
-          <div class="professional-loader" aria-label="Loading experience">
+          <div class="professional-loader" aria-label="Loading experience" data-i18n-aria="loading_experience">
             <span></span><span></span><span></span>
           </div>
         </div>
@@ -87,9 +106,9 @@
 
       <!-- PROJECTS SECTION -->
       <section id="projects" class="portfolio-section" data-section-index="2">
-        <h2 class="section-heading">Featured Works</h2>
+        <h2 class="section-heading" data-i18n="featured">Featured Works</h2>
         <div id="projects-container" class="projects-grid">
-          <div class="professional-loader" aria-label="Loading projects">
+          <div class="professional-loader" aria-label="Loading projects" data-i18n-aria="loading_projects">
             <span></span><span></span><span></span>
           </div>
         </div>
@@ -97,9 +116,9 @@
 
       <!-- SKILLS SECTION -->
       <section id="skills" class="portfolio-section" data-section-index="2">
-        <h2 class="section-heading">Skills &amp; Expertise</h2>
+        <h2 class="section-heading" data-i18n="skills">Skills &amp; Expertise</h2>
         <div id="skills-container" class="skills-grid">
-          <div class="professional-loader" aria-label="Loading skills">
+          <div class="professional-loader" aria-label="Loading skills" data-i18n-aria="loading_skills">
             <span></span><span></span><span></span>
           </div>
         </div>
@@ -107,8 +126,8 @@
 
       <!-- CONTACT SECTION -->
       <section id="contact" class="portfolio-section" data-section-index="3">
-        <h2 class="section-heading reveal-on-scroll">Get in Touch</h2>
-        <p class="contact-lead reveal-on-scroll">
+        <h2 class="section-heading reveal-on-scroll" data-i18n="touch">Get in Touch</h2>
+        <p class="contact-lead reveal-on-scroll" data-i18n="lead">
           I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
         </p>
 
@@ -124,7 +143,7 @@
               </svg>
             </div>
             <div class="contact-info">
-              <span class="contact-label">Email</span>
+              <span class="contact-label" data-i18n="email">Email</span>
               <span class="contact-value">eyadramzy2000@gmail.com</span>
             </div>
           </a>
@@ -168,9 +187,9 @@
 
         <!-- Footer Signature -->
         <footer class="footer-signature">
-          <p class="footer-small">DESIGNED &amp; BUILT BY</p>
-          <p class="footer-author">EYAD Ramzy ABUKWAIK</p>
-          <p class="footer-copyright">Copyright &copy; 2026 / All rights reserved</p>
+          <p class="footer-small" data-i18n="designed">DESIGNED &amp; BUILT BY</p>
+          <p class="footer-author" data-i18n="author">EYAD Ramzy ABUKWAIK</p>
+          <p class="footer-copyright" data-i18n-html="copyright">Copyright &copy; 2026 / All rights reserved</p>
         </footer>
       </section>
     </div>
@@ -179,22 +198,22 @@
   <!-- Fixed Glassmorphic Dock -->
   <nav class="dock-wrapper" aria-label="Primary Navigation">
     <div class="glassmorphic-dock">
-      <button type="button" class="dock-item active" data-target="hero" data-index="0" aria-label="Home">
+      <button type="button" class="dock-item active" data-target="hero" data-index="0" aria-label="Home" data-i18n-aria="home">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M4 19v-9q0-.475.213-.9t.587-.7l6-4.5q.525-.4 1.2-.4t1.2.4l6 4.5q.375.275.588.7T20 10v9q0 .825-.588 1.413T18 21h-3q-.425 0-.712-.288T14 20v-5q0-.425-.288-.712T13 14h-2q-.425 0-.712.288T10 15v5q0 .425-.288.713T9 21H6q-.825 0-1.412-.587T4 19" />
         </svg>
       </button>
-      <button type="button" class="dock-item" data-target="experience" data-index="1" aria-label="Experience">
+      <button type="button" class="dock-item" data-target="experience" data-index="1" aria-label="Experience" data-i18n-aria="nav_experience">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M4 21q-.825 0-1.412-.587T2 19V8q0-.825.588-1.412T4 6h4V4q0-.825.588-1.412T10 2h4q.825 0 1.413.588T16 4v2h4q.825 0 1.413.588T22 8v11q0 .825-.587 1.413T20 21zm6-15h4V4h-4z" />
         </svg>
       </button>
-      <button type="button" class="dock-item" data-target="projects" data-index="2" aria-label="Projects &amp; Skills">
+      <button type="button" class="dock-item" data-target="projects" data-index="2" aria-label="Projects &amp; Skills" data-i18n-aria="nav_projects">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M4.825 12.025L8.7 15.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-4.6-4.6q-.15-.15-.213-.325T2.426 12t.063-.375t.212-.325l4.6-4.6q.3-.3.713-.3t.712.3t.3.713t-.3.712zm14.35-.05L15.3 8.1q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.6 4.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-4.6 4.6q-.3.3-.7.288t-.7-.313t-.3-.712t.3-.713z" />
         </svg>
       </button>
-      <button type="button" class="dock-item" data-target="contact" data-index="3" aria-label="Contact">
+      <button type="button" class="dock-item" data-target="contact" data-index="3" aria-label="Contact" data-i18n-aria="nav_contact">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12v1.45q0 1.475-1.012 2.513T18.5 17q-.875 0-1.65-.375t-1.3-1.075q-.725.725-1.638 1.088T12 17q-2.075 0-3.537-1.463T7 12t1.463-3.537T12 7t3.538 1.463T17 12v1.45q0 .65.425 1.1T18.5 15t1.075-.45t.425-1.1V12q0-3.35-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20h4q.425 0 .713.288T17 21t-.288.713T16 22zm0-7q1.25 0 2.125-.875T15 12t-.875-2.125T12 9t-2.125.875T9 12t.875 2.125T12 15" />
         </svg>
@@ -202,6 +221,6 @@
     </div>
   </nav>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

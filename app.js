@@ -6,54 +6,139 @@
   // ==========================================
   const SUPABASE_URL = 'https://akotjgytunnvoyqtubor.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_1-wtg-s6xskGpz-n9wbnFg_aMRuJ-OQ';
-  const CACHE_KEY = 'eyad_portfolio_cache_v2';
+  const CACHE_KEY = 'eyad_portfolio_cache_v3';
 
-  const FALLBACK_DATA = {
-    projects: [
-      {
-        title: 'Aura E-Commerce Platform',
-        description:
-          'A high-performance, microservices-based e-commerce backend handling 10k+ TPS with a sleek mobile app.',
-        technologies: ['Flutter', 'Node.js', 'Redis', 'PostgreSQL'],
-        image_url:
-          'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800',
-        link: null,
-      },
-      {
-        title: 'Nexus Data Analytics',
-        description:
-          'Real-time data visualization dashboard for enterprise clients using automated data pipelines.',
-        technologies: ['React', 'Python', 'Apache Kafka', 'AWS'],
-        image_url:
-          'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800',
-        link: null,
-      },
-    ],
-    experiences: [
-      {
-        role: 'Senior Platform Engineer',
-        company: 'TechCorp Nexus',
-        period: '2022 - Present',
-        description:
-          'Lead the transition to Flutter and microservices, architecting scalable solutions for 5+ cross-platform enterprise applications.',
-      },
-      {
-        role: 'Software Engineer',
-        company: 'InnovateX Solutions',
-        period: '2019 - 2022',
-        description:
-          'Developed high-frequency trading algorithms and maintained core backend services serving millions of requests daily.',
-      },
-    ],
-    skills: [
-      { name: 'Flutter & Dart', proficiency: 0.95, icon_code: 'flutter' },
-      { name: 'Android Development', proficiency: 0.92, icon_code: 'android' },
-      { name: 'System Architecture', proficiency: 0.90, icon_code: 'architecture' },
-      { name: 'Firebase & Cloud', proficiency: 0.88, icon_code: 'firebase' },
-      { name: 'Backend & APIs', proficiency: 0.88, icon_code: 'api' },
-      { name: 'Git & CI/CD', proficiency: 0.90, icon_code: 'git' },
-    ],
+  // ==========================================
+  // I18N (EN / AR)
+  // ==========================================
+  const LANG_KEY = 'eyad_portfolio_lang';
+  const TRANSLATIONS = {
+    en: {
+      greeting: 'HELLO, I AM',
+      title: 'Developer <br />Eyad AbuKwaik',
+      subtitle: 'Flutter & Android developer crafting intuitive and high-quality apps.',
+      explore: 'Explore Work',
+      cv: 'Download CV',
+      experience: 'Experience',
+      featured: 'Featured Works',
+      skills: 'Skills & Expertise',
+      touch: 'Get in Touch',
+      lead: "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.",
+      email: 'Email',
+      designed: 'DESIGNED & BUILT BY',
+      author: 'EYAD Ramzy ABUKWAIK',
+      copyright: 'Copyright &copy; 2026 / All rights reserved',
+      home: 'Home',
+      nav_experience: 'Experience',
+      nav_projects: 'Projects & Skills',
+      nav_contact: 'Contact',
+      loading_experience: 'Loading experience',
+      loading_projects: 'Loading projects',
+      loading_skills: 'Loading skills',
+      switch_lang: 'العربية',
+      switch_label: 'Switch language',
+      present: 'Present',
+      page_title: 'Eyad AbuKwaik',
+      scroll_hint: 'Scroll to explore',
+    },
+    ar: {
+      greeting: 'مرحباً، أنا',
+      title: 'المطوّر <br />إياد أبو كويك',
+      subtitle: 'مطوّر <bdi>Flutter</bdi> و <bdi>Android</bdi>، أصنع تطبيقات سهلة الاستخدام وعالية الجودة.',
+      explore: 'استعرض أعمالي',
+      cv: 'تحميل السيرة الذاتية',
+      experience: 'الخبرات',
+      featured: 'أبرز الأعمال',
+      skills: 'المهارات والخبرات',
+      touch: 'تواصل معي',
+      lead: 'يسعدني دائماً مناقشة المشاريع الجديدة والأفكار الإبداعية أو الفرص التي تجعلني جزءاً من رؤيتكم.',
+      email: 'البريد الإلكتروني',
+      designed: 'تصميم وتطوير',
+      author: 'إياد رمزي أبو كويك',
+      copyright: 'جميع الحقوق محفوظة &copy; 2026',
+      home: 'الرئيسية',
+      nav_experience: 'الخبرات',
+      nav_projects: 'المشاريع والمهارات',
+      nav_contact: 'التواصل',
+      loading_experience: 'جارٍ تحميل الخبرات',
+      loading_projects: 'جارٍ تحميل المشاريع',
+      loading_skills: 'جارٍ تحميل المهارات',
+      switch_lang: 'English',
+      switch_label: 'تغيير اللغة',
+      present: 'الحاضر',
+      page_title: 'إياد أبو كويك',
+      scroll_hint: 'مرّر للأسفل لاستكشاف المزيد',
+    },
   };
+
+  let currentLang = 'en';
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'ar' || saved === 'en') currentLang = saved;
+    else if ((navigator.language || '').toLowerCase().startsWith('ar')) currentLang = 'ar';
+  } catch (_) {}
+
+  function t(key) {
+    return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+  }
+
+  // Returns the Arabic value (`<field>_ar`) when Arabic is active and available.
+  function loc(obj, field) {
+    if (currentLang === 'ar') {
+      const v = obj[field + '_ar'];
+      if (v !== undefined && v !== null && v !== '') return v;
+    }
+    return obj[field];
+  }
+
+  function localizePeriod(period) {
+    const str = String(period ?? '');
+    return currentLang === 'ar' ? str.replace(/present|now|current/gi, t('present')) : str;
+  }
+
+  function applyStaticTranslations() {
+    const root = document.documentElement;
+    root.lang = currentLang;
+    root.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('page_title');
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    const toggle = document.getElementById('lang-toggle');
+    if (toggle) {
+      toggle.textContent = t('switch_lang');
+      toggle.setAttribute('aria-label', t('switch_label'));
+    }
+  }
+
+  let currentData = null;
+
+  function renderAll() {
+    if (!currentData) return;
+    renderExperience(currentData.experiences);
+    renderProjects(currentData.projects);
+    renderSkills(currentData.skills);
+  }
+
+  function initLanguage() {
+    applyStaticTranslations();
+    const toggle = document.getElementById('lang-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      try {
+        localStorage.setItem(LANG_KEY, currentLang);
+      } catch (_) {}
+      applyStaticTranslations();
+      renderAll();
+    });
+  }
 
   // ==========================================
   // 2. INLINE SVG ICONS (ZERO NETWORK REQUESTS)
@@ -189,11 +274,11 @@
         <div class="timeline-dot" aria-hidden="true"></div>
         <article class="neumorphic-card experience-card">
           <div class="experience-header">
-            <h3 class="experience-role">${escapeHtml(exp.role)}</h3>
-            <span class="experience-period">${escapeHtml(exp.period)}</span>
+            <h3 class="experience-role">${escapeHtml(loc(exp, 'role'))}</h3>
+            <span class="experience-period">${escapeHtml(localizePeriod(loc(exp, 'period')))}</span>
           </div>
-          <p class="experience-company">${escapeHtml(exp.company)}</p>
-          <p class="experience-desc">${escapeHtml(exp.description)}</p>
+          <p class="experience-company">${escapeHtml(loc(exp, 'company'))}</p>
+          <p class="experience-desc">${escapeHtml(loc(exp, 'description'))}</p>
         </article>
       </div>
     `
@@ -209,7 +294,10 @@
 
     container.innerHTML = projects
       .map((project, idx) => {
-        const techs = Array.isArray(project.technologies) ? project.technologies : [];
+        const rawTechs = currentLang === 'ar' && Array.isArray(project.technologies_ar) && project.technologies_ar.length
+          ? project.technologies_ar
+          : project.technologies;
+        const techs = Array.isArray(rawTechs) ? rawTechs : [];
         const hasLink = Boolean(project.link);
         const tag = hasLink ? 'a' : 'article';
         const linkAttrs = hasLink
@@ -223,15 +311,15 @@
           <div class="project-image-wrapper">
             <img
               src="${escapeHtml(project.image_url)}"
-              alt="${escapeHtml(project.title)}"
+              alt="${escapeHtml(loc(project, 'title'))}"
               class="project-image"
               loading="lazy"
               decoding="async"
             />
           </div>
           <div class="project-body">
-            <h3 class="project-title">${escapeHtml(project.title)}</h3>
-            <p class="project-description">${escapeHtml(project.description)}</p>
+            <h3 class="project-title">${escapeHtml(loc(project, 'title'))}</h3>
+            <p class="project-description">${escapeHtml(loc(project, 'description'))}</p>
             <div class="tech-badges">
               ${techs.map((t) => `<span class="tech-badge">${escapeHtml(t)}</span>`).join('')}
             </div>
@@ -260,7 +348,7 @@
             ${getSkillSvg(skill.icon_code)}
           </div>
           <div class="skill-info">
-            <span class="skill-name">${escapeHtml(skill.name)}</span>
+            <span class="skill-name">${escapeHtml(loc(skill, 'name'))}</span>
             <div class="progress-track" role="progressbar" aria-valuenow="${Math.round(
               prof * 100
             )}" aria-valuemin="0" aria-valuemax="100">
@@ -297,9 +385,8 @@
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw);
         if (cached.experiences && cached.projects && cached.skills) {
-          renderExperience(cached.experiences);
-          renderProjects(cached.projects);
-          renderSkills(cached.skills);
+          currentData = cached;
+          renderAll();
           hasCachedRender = true;
         }
       }
@@ -315,21 +402,16 @@
         fetchTable('skills?select=*'),
       ]);
 
-      renderExperience(experiences.length ? experiences : FALLBACK_DATA.experiences);
-      renderProjects(projects.length ? projects : FALLBACK_DATA.projects);
-      renderSkills(skills.length ? skills : FALLBACK_DATA.skills);
+      currentData = { experiences, projects, skills };
+      renderAll();
 
       try {
-        sessionStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ experiences, projects, skills })
-        );
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify(currentData));
       } catch (_) {}
     } catch (err) {
       if (!hasCachedRender) {
-        renderExperience(FALLBACK_DATA.experiences);
-        renderProjects(FALLBACK_DATA.projects);
-        renderSkills(FALLBACK_DATA.skills);
+        currentData = { experiences: [], projects: [], skills: [] };
+        renderAll();
       }
     }
   }
@@ -406,6 +488,32 @@
   // ==========================================
   // 7. 120FPS GPU-ACCELERATED CUSTOM CURSOR
   // ==========================================
+  function initScrollEngagement() {
+    const hint = document.getElementById('scroll-hint');
+    const bar = document.getElementById('scroll-progress');
+    if (hint) {
+      hint.addEventListener('click', () => {
+        const next = document.getElementById('experience');
+        if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    let ticking = false;
+    function update() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      if (hint) hint.classList.toggle('hidden', y > 80);
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
   function initCustomCursor() {
     if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
 
@@ -479,8 +587,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    initLanguage();
     observeReveals(document);
     initNavigation();
+    initScrollEngagement();
     initCustomCursor();
     loadPortfolioData();
   });

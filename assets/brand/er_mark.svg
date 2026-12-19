@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 116 80" fill="none">
+  <!-- ER monogram — Eyad Ramzy. For dark backgrounds. -->
+  <defs><clipPath id="er-cap"><rect x="-20" y="10" width="200" height="80"/></clipPath></defs>
+  <g clip-path="url(#er-cap)" stroke-width="16" stroke-linejoin="miter">
+    <path stroke="#FFFFFF" d="M44 18H8V82H44M8 50H38"/>
+    <path stroke="#FFFFFF" d="M64 10V90M56 18H84A16 16 0 0 1 84 50H64"/>
+    <path stroke="#D4AF37" d="M84 50L112 100"/>
+  </g>
+</svg>

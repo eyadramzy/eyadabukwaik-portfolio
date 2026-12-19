@@ -977,3 +977,269 @@ body {
     height: 58px;
   }
 }
+
+/* ==========================================
+   LANGUAGE TOGGLE & RTL (ARABIC) SUPPORT
+   ========================================== */
+.lang-toggle {
+  position: fixed;
+  top: 20px;
+  inset-inline-end: 20px;
+  z-index: 200;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background-color: rgba(26, 26, 26, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: var(--accent-gold);
+  font-family: 'Cairo', 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.lang-toggle:hover {
+  border-color: rgba(var(--accent-gold-rgb), 0.5);
+  background-color: rgba(var(--accent-gold-rgb), 0.12);
+}
+
+/* Brand monogram (ER) — mirrors the language toggle on the opposite side */
+.brand-logo {
+  position: fixed;
+  top: 20px;
+  inset-inline-start: 24px;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  color: var(--text-primary);
+  border-radius: 8px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.brand-logo svg {
+  display: block;
+  height: 26px;
+  width: auto;
+  overflow: visible;
+}
+
+.brand-logo-accent {
+  stroke: var(--accent-gold);
+}
+
+.brand-logo:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 10px rgba(var(--accent-gold-rgb), 0.45));
+}
+
+.brand-logo:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 6px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    top: 18px;
+    inset-inline-start: 18px;
+  }
+
+  .brand-logo svg {
+    height: 22px;
+  }
+}
+
+html[dir='rtl'] body {
+  font-family: 'Cairo', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}
+
+html[dir='rtl'] .experience-item:not(:last-child)::before {
+  left: auto;
+  right: 11px;
+}
+
+html[dir='rtl'] .progress-fill {
+  transform-origin: right center;
+}
+
+html[dir='rtl'] .skill-name {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  html[dir='rtl'] .experience-item:not(:last-child)::before {
+    left: auto;
+    right: 8px;
+  }
+}
+
+/* ==========================================
+   POLISH: CONTACT, SKILLS, BIDI
+   ========================================== */
+.contact-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.contact-value {
+  direction: ltr;
+  text-align: start;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+html[dir='rtl'] .contact-value {
+  text-align: right;
+}
+
+.skill-name {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.experience-desc,
+.project-description,
+.experience-role,
+.experience-company,
+.project-title,
+.skill-name {
+  unicode-bidi: plaintext;
+}
+
+html[dir='rtl'] .experience-desc,
+html[dir='rtl'] .project-description {
+  text-align: start;
+}
+
+/* ==========================================
+   SCROLL ENGAGEMENT
+   ========================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 300;
+  background: linear-gradient(90deg, var(--accent-gold), #fff3c4);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(var(--accent-gold-rgb), 0.6);
+}
+
+html[dir='rtl'] .scroll-progress {
+  transform-origin: right center;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: var(--accent-gold);
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+  animation: hint-fade-in 1s ease 1.6s both;
+  z-index: 5;
+}
+
+.scroll-hint.hidden {
+  opacity: 0 !important;
+  animation: none;
+  pointer-events: none;
+}
+
+.scroll-hint-text {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.scroll-hint-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid var(--accent-gold);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+}
+
+.scroll-hint-wheel {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent-gold);
+  animation: hint-wheel 1.6s ease-in-out infinite;
+}
+
+.scroll-hint-arrow {
+  width: 22px;
+  height: 22px;
+  margin-top: -4px;
+  animation: hint-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes hint-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hint-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes hint-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+html[dir='rtl'] .scroll-hint-text {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+@media (max-width: 600px) {
+  .scroll-hint { bottom: 110px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint-wheel, .scroll-hint-arrow { animation: none; }
+}
+
+/* Short viewports: keep the hint from colliding with hero buttons */
+@media (max-height: 900px) {
+  .scroll-hint-text,
+  .scroll-hint-mouse {
+    display: none;
+  }
+  .scroll-hint {
+    bottom: 112px;
+  }
+}
+
+@media (max-height: 760px) {
+  .scroll-hint {
+    display: none;
+  }
+}
