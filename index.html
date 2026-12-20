@@ -10,11 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Eyad AbuKwaik" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=2" />
   <link rel="manifest" href="manifest.json" />
 
   <title>Eyad AbuKwaik</title>
@@ -30,18 +30,14 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <a href="#hero" class="brand-logo" aria-label="Eyad Ramzy AbuKwaik — Home">
-    <svg viewBox="0 10 116 80" fill="none" aria-hidden="true" focusable="false">
-      <defs><clipPath id="brand-cap"><rect x="-20" y="10" width="200" height="80" /></clipPath></defs>
-      <g clip-path="url(#brand-cap)" stroke-width="16" stroke-linejoin="miter">
-        <path stroke="currentColor" d="M44 18H8V82H44M8 50H38" />
-        <path stroke="currentColor" d="M64 10V90M56 18H84A16 16 0 0 1 84 50H64" />
-        <path class="brand-logo-accent" d="M84 50L112 100" />
-      </g>
+    <svg viewBox="0 0 585 333" fill="none" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M84.5 0H282L220 62H85A20 20 0 0 0 65 82V136H312.5L251.5 197H65V271H281L219 333H64A64 64 0 0 1 0 269V84.5A84.5 84.5 0 0 1 84.5 0Z M305 0H483.5A106.5 106.5 0 0 1 483.5 213H467L585 333H487L366 211.5L421 156.5H476.5A47.25 47.25 0 0 0 476.5 62H243Z" />
+      <path class="brand-logo-accent" d="M337 137H416L281 271H203Z" />
     </svg>
   </a>
   <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">العربية</button>
@@ -56,6 +52,11 @@
     <section id="hero" class="hero-section" data-section-index="0">
       <div class="ambient-glow ambient-glow-top-right" aria-hidden="true"></div>
       <div class="ambient-glow ambient-glow-bottom-left" aria-hidden="true"></div>
+      <div class="hero-smoke" aria-hidden="true">
+        <span class="smoke smoke-1"></span>
+        <span class="smoke smoke-2"></span>
+        <span class="smoke smoke-3"></span>
+      </div>
 
       <div class="hero-content">
         <p class="hero-greeting animate-fade-up" style="--delay: 0ms" data-i18n="greeting">HELLO, I AM</p>

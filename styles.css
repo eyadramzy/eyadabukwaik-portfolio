@@ -123,6 +123,113 @@ body {
   );
 }
 
+/* Hero smoke — soft drifting haze behind the headline.
+   Outer span = elliptical fade window (drifts slowly);
+   ::before = smoke texture used as a mask (flows inside the window).
+   Only transform/opacity animate, so it stays on the compositor. */
+.hero-smoke {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.smoke {
+  --w: 1100px;
+  --h: 620px;
+  --x: 0px;
+  --y: 0px;
+  --o: 0.16;
+  --c: 255, 255, 255;
+  --drift: 28s;
+  --flow: 46s;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--h);
+  margin-left: calc(var(--w) / -2 + var(--x));
+  margin-top: calc(var(--h) / -2 + var(--y));
+  opacity: var(--o);
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 25%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+  animation: smoke-drift var(--drift) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.smoke::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background-color: rgb(var(--c));
+  -webkit-mask: url('assets/smoke.svg') center / 100% 100% no-repeat;
+  mask: url('assets/smoke.svg') center / 100% 100% no-repeat;
+  animation: smoke-flow var(--flow) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.smoke-1 {
+  --o: 0.14;
+}
+
+.smoke-2 {
+  --w: 780px;
+  --h: 460px;
+  --x: -180px;
+  --y: 70px;
+  --o: 0.12;
+  --c: var(--accent-gold-rgb);
+  --drift: 34s;
+  --flow: 52s;
+  animation-delay: -12s;
+}
+
+.smoke-2::before {
+  transform: scaleX(-1);
+  animation-name: smoke-flow-rev;
+}
+
+.smoke-3 {
+  --w: 820px;
+  --h: 440px;
+  --x: 220px;
+  --y: -80px;
+  --o: 0.10;
+  --c: 90, 140, 230;
+  --drift: 40s;
+  --flow: 60s;
+  animation-delay: -20s;
+}
+
+@keyframes smoke-drift {
+  0%   { transform: translate3d(-3%, 2%, 0) scale(1) rotate(-2deg); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.08) rotate(2deg); }
+}
+
+@keyframes smoke-flow {
+  0%   { transform: translate3d(6%, -2%, 0) scale(1); }
+  100% { transform: translate3d(-6%, 2%, 0) scale(1.1); }
+}
+
+@keyframes smoke-flow-rev {
+  0%   { transform: scaleX(-1) translate3d(6%, 2%, 0); }
+  100% { transform: scaleX(-1) translate3d(-6%, -2%, 0) scale(1.1); }
+}
+
+@media (max-width: 768px) {
+  .smoke   { --w: 560px; --h: 420px; }
+  .smoke-2 { --w: 420px; --h: 320px; --x: -70px; --y: 60px; }
+  .smoke-3 { --w: 440px; --h: 300px; --x: 80px;  --y: -70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke,
+  .smoke::before {
+    animation: none;
+  }
+}
+
 .hero-content {
   position: relative;
   z-index: 2;
@@ -1021,13 +1128,13 @@ body {
 
 .brand-logo svg {
   display: block;
-  height: 26px;
+  height: 28px;
   width: auto;
   overflow: visible;
 }
 
 .brand-logo-accent {
-  stroke: var(--accent-gold);
+  fill: var(--accent-gold);
 }
 
 .brand-logo:hover {
